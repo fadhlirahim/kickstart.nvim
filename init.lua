@@ -6,6 +6,13 @@ vim.g.maplocalleader = ' '
 -- Set to true if you have a Nerd Font installed
 vim.g.have_nerd_font = false
 
+-- Truncate lsp.log if it grows past 50MB
+local lsp_log = vim.lsp.get_log_path()
+local lsp_log_stat = vim.uv.fs_stat(lsp_log)
+if lsp_log_stat and lsp_log_stat.size > 50 * 1024 * 1024 then
+  io.open(lsp_log, 'w'):close()
+end
+
 -- [[ Setting options ]]
 -- See `:help vim.opt`
 -- NOTE: You can change these options as you wish!
