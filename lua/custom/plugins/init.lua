@@ -32,30 +32,6 @@ vim.keymap.set('n', '<leader>ff', ':Format<CR>')
 
 vim.keymap.set('n', '<leader>gl', ':Glow<CR>')
 
-local lspconfig = require 'lspconfig'
-
--- [[ Copilot ]] -- disabled
--- vim.g.copilot_assume_mapped = true
-local configs = require 'lspconfig/configs'
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities.textDocument.completion.completionItem.snippetSupport = true
--- vim.keymap.set('n', '<leader>cc', ':CopilotChat<CR>')
-
--- [[ Emmet setup ]]
-lspconfig.emmet_ls.setup {
-  -- on_attach = on_attach,
-  capabilities = capabilities,
-  filetypes = { 'css', 'eruby', 'html', 'html.tmpl', 'javascript', 'javascriptreact', 'less', 'sass', 'scss', 'svelte', 'pug', 'typescriptreact', 'vue' },
-  init_options = {
-    html = {
-      options = {
-        -- For possible options, see: https://github.com/emmetio/emmet/blob/master/src/config.ts#L79-L267
-        ['bem.enabled'] = true,
-      },
-    },
-  },
-}
-
 -- remove trailing whitespace
 vim.api.nvim_create_autocmd('BufWritePre', {
   pattern = { '*' },
