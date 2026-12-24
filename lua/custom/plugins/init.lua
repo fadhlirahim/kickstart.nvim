@@ -2,4 +2,52 @@
 --  I promise not to create any merge conflicts in this directory :)
 --
 -- See the kickstart.nvim README for more information
+
+-- Set relativenumber
+vim.o.relativenumber = true
+
+vim.o.expandtab = true
+vim.o.softtabstop = 4
+vim.o.shiftwidth = 4
+vim.o.tabstop = 4
+
+-- split window
+vim.keymap.set('n', '<leader>sv', '<C-w>v') -- split window vertically
+vim.keymap.set('n', '<leader>sb', '<C-w>s') -- split window horizontally
+
+-- ZenMod
+vim.keymap.set('n', '<leader>sz', ':ZenMode<CR>')
+
+-- Explore
+vim.keymap.set('n', '<leader>se', ':Explore<CR>')
+
+-- keymap :%!jq '.'
+vim.keymap.set('n', '<leader>jq', ":%!jq '.'<CR>")
+
+-- save file
+vim.keymap.set('n', '<leader>w', ':w<CR>')
+
+-- format File
+vim.keymap.set('n', '<leader>ff', ':Format<CR>')
+
+vim.keymap.set('n', '<leader>gl', ':Glow<CR>')
+
+-- remove trailing whitespace
+vim.api.nvim_create_autocmd('BufWritePre', {
+  pattern = { '*' },
+  callback = function()
+    local save_cursor = vim.fn.getpos '.'
+    pcall(function()
+      vim.cmd [[%s/\s\+$//e]]
+    end)
+    vim.fn.setpos('.', save_cursor)
+  end,
+})
+
+-- set filetype=html for *.gohtml
+-- vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
+--   pattern = { '*.html.tmpl' },
+--   command = 'set filetype=html',
+-- })
+
 return {}
