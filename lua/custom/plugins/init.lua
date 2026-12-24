@@ -30,19 +30,6 @@ vim.keymap.set('n', '<leader>w', ':w<CR>')
 -- format File
 vim.keymap.set('n', '<leader>ff', ':Format<CR>')
 
--- [[ Highlight  on Cody]]
--- vim.api.nvim_set_hl(0, 'CmpItemKindCody', { fg = 'Red' })
-
--- [[ Cody ]]
-
--- vim.keymap.set('n', '<leader>cp', function()
---   require('sg.cody.commands').focus_prompt()
--- end)
---
--- vim.keymap.set('n', '<leader>ch', function()
---   require('sg.cody.commands').focus_history()
--- end)
-
 vim.keymap.set('n', '<leader>gl', ':Glow<CR>')
 
 local lspconfig = require 'lspconfig'

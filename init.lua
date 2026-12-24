@@ -665,18 +665,8 @@ require('lazy').setup({
               luasnip.jump(-1)
             end
           end, { 'i', 's' }),
-
-          -- Manually trigger cody completions
-          -- ['<c-a>'] = cmp.mapping.complete {
-          --   config = {
-          --     sources = {
-          --       { name = 'cody' },
-          --     },
-          --   },
-          -- },
         },
         sources = {
-          -- { name = 'cody' },
           { name = 'nvim_lsp' },
           { name = 'luasnip' },
           { name = 'path' },
@@ -812,9 +802,6 @@ require('lazy').setup({
     },
   },
 })
-
--- setup cody
--- require('sg').setup {}
 
 -- setup toggleterm
 require('toggleterm').setup {
